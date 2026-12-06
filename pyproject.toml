@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==78.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-bond-pricer"
+version = "1.0.0"
+description = "Deterministic, high-precision bond pricing engine with day-count conventions, schedule generation, hybrid YTM solver, and price elasticity of demand."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.29",
+]
+
+[project.scripts]
+yubi-pricer = "src.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
